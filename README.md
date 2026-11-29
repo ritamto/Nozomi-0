@@ -28,9 +28,30 @@ It's a small pixel art platformer game about a courier stuck on a bullet train t
 * **Four cars:** Passenger Cabin, Dining Car, Cargo Hold and the Engine Room, each with its own hazard (turrets, an electrified floor, laser lanes, the AI core).
 * **Beat the clock:** you got **120 seconds**, plus **15 more** for every car ya clear.
 * **Stop the train:** in the Engine Room, flip all **3 circuit breakers** to overload the AI core, then slam the **Master Brake** at the console.
-* **Rank:** you get an arrival ticket with your time, brakes and deaths, ranked S, A or B (only till B cuz nobody can possibly get below that, but you never know :}).
+* **Rank:** you get an arrival ticket with your time, brakes and deaths, ranked from S to F  (should have been only till D but you never know, some even go below that :}).
 * **Controls:** WASD or Arrow Keys to move and jump (space can also be used), R to restart, E or J to Pull a lever and interact within the game and, SHIFT key to Dash P or ESC to pause game.
 ---
+
+## Scoring
+
+```
+score = time left - (4 x deaths) - (3 x brakes pulled)
+```
+
+You start with 120s and every car you clear gives +15s. The clock never slows down, even in slow-mo, so a brake always costs real seconds too. Dying costs 4 points and a brake costs 3. There are only 5 levers in the whole game, so S-rank means doing some parts the hard way.
+
+| Rank | Title | Score |
+|---|---|---|
+| S | Nozomi Phantom | 130+ |
+| A | Bullet Runner | 105+ |
+| B | Platform Rookie | 80+ |
+| C | Late Commuter | 50+ |
+| D | Lost Ticket | 30+ |
+| F  | Ts Aint Real            | below 30    |
+
+Example: 126.62s left, 0 deaths, 5 brakes = 111.62, so A-rank (my own first run btw)
+
+Your best run is saved in your browser, go beat it.
 
 ## Artworks Used
 I used some of my favorite classic artworks inside the game:

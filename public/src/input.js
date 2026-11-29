@@ -6,6 +6,7 @@ const MAP = {
   dash: ['ShiftLeft', 'ShiftRight', 'KeyK'],
   interact: ['KeyE', 'KeyJ'],
   restart: ['KeyR'],
+  pause: ['KeyP', 'Escape'],
 };
 
 const held = new Set();

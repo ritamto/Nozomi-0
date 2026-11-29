@@ -375,7 +375,16 @@ function drawTicket(ctx) {
   ctx.fillStyle = COLORS.bg;
   ctx.font = '10px monospace';
   ctx.fillText(r.title, W / 2, y + 138);
+    ctx.font = '8px monospace';
+  if (r.isBest) {
+    ctx.fillStyle = COLORS.hazard;
+    ctx.fillText('NEW BEST!', W / 2, y + 149);
+  } else if (r.prevBest) {
+    ctx.fillStyle = COLORS.trainLight;
+    ctx.fillText(`BEST: ${r.prevBest.rank} / ${r.prevBest.time.toFixed(2)}s`, W / 2, y + 149);
+  } // prev best display
   ctx.font = '8px monospace';
+  ctx.fillStyle = COLORS.bg; // colors reset
   ctx.fillText('press R to ride again', W / 2, y + 160);
 }
 

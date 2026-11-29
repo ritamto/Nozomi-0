@@ -1,7 +1,7 @@
 import { W, H, COLORS } from './config.js';
 import { courier, orb, core } from './sprites.js';
 import { art } from './assets.js';
-import { startRun } from './game.js';
+import { startRun, getBest } from './game.js';
 import { endFrame } from './input.js';
 import { unlock, sfx } from './audio.js';
 
@@ -13,11 +13,14 @@ const lines = Array.from({ length: 40 }, () => ({
 }));
 const brakeDemo = { s: 1, orbX: 158, prevCyc: 0 };
 
+const best = getBest();
+
 // picks the current run frame safely, debug line
 const runFrame = t => {
   const r = courier.run;
   return r && r.length ? r[Math.floor(t * 12) % r.length] : courier.idle;
 };
+
 
 // key movement detector, if detected then,  title-howtoplay-game simple
 addEventListener('keydown', e => {
@@ -104,7 +107,12 @@ function drawTitle(ctx) {
     ctx.font = '10px monospace';
     ctx.fillText('PRESS ANY KEY', W / 2, 200);
   }
-
+  if (best) {
+    ctx.font = '8px monospace';
+    ctx.fillStyle = COLORS.player;
+    ctx.fillText(`BEST: ${best.rank}-RANK / ${best.time.toFixed(2)}s LEFT`, W / 2, 216);
+  }
+  
   // floor with the courier running across it
   ctx.fillStyle = COLORS.trainLight;
   ctx.fillRect(0, 230, W, 40);

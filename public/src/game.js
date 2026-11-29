@@ -73,10 +73,22 @@ function solidsNow() {
   return !c.door || c.door.open ? c.solids : [...c.solids, c.door];
 }
 
+const BEST_KEY = 'nozomi0.best';
+export function getBest() {
+  try { return JSON.parse(localStorage.getItem(BEST_KEY)); } catch { return null; }
+}
+
 function rankRun() {
   const eff = game.timeLeft - game.deaths * 4 - train.pulls * 3;
   const r = RANKS.find(x => eff >= x.min);
-  return { time: game.timeLeft, pulls: train.pulls, deaths: game.deaths, rank: r.letter, title: r.title };
+  const prevBest = getBest();
+  const isBest = !prevBest || eff > prevBest.score;
+  if (isBest) {
+    try {
+      localStorage.setItem(BEST_KEY, JSON.stringify({ score: eff, time: game.timeLeft, rank: r.letter }));
+    } catch {} // storage can be blocked so its fine, jus to be safe
+  }
+  return { time: game.timeLeft, pulls: train.pulls, deaths: game.deaths, rank: r.letter, title: r.title, isBest, prevBest };
 }
 
 

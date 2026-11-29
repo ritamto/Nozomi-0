@@ -123,7 +123,7 @@ function drawTitle(ctx) {
 
 
   ctx.font = '8px monospace';
-  ctx.fillText('M = mute', W - 36, 262);
+  ctx.fillText('M = mute P = pause', W - 56, 262);
   ctx.textAlign = 'left';
 }
 
@@ -334,7 +334,7 @@ function drawHowTo(ctx) {
   ctx.font = 'bold 14px monospace';
   ctx.fillText('HOW TO PLAY', W / 2, 22);
   ctx.textAlign = 'left';
-
+  
   panel(ctx, 8, 34, 152, 108, demoBrake);
   panel(ctx, 164, 34, 152, 108, demoDash);
   panel(ctx, 320, 34, 152, 108, demoCars);
@@ -348,18 +348,19 @@ function drawHowTo(ctx) {
   keyRow(ctx, 168, 172, 'USE', ['E', 'J']);
   keyRow(ctx, 326, 154, 'RESTART', ['R']);
   keyRow(ctx, 326, 172, 'MUTE', ['M']);
+  keyRow(ctx, 10, 190, 'PAUSE', ['P', 'ESC']);
 
   ctx.fillStyle = COLORS.trainLight;
-  ctx.fillRect(8, 196, 464, 1);
+  ctx.fillRect(8, 210, 464, 1);
   ctx.textAlign = 'center';
   ctx.font = '8px monospace';
   ctx.fillStyle = COLORS.line;
-  ctx.fillText('Brake levers are one time, and time never stops for you.', W / 2, 214);
-  ctx.fillText('Reach the engine room-overload the AI core-Stop the train', W / 2, 228);
+  ctx.fillText('Brake levers are one-use, and the clock never slows down.', W / 2, 224);
+  ctx.fillText('Reach the engine room, overload the AI core, stop the train.', W / 2, 236);
   if (Math.floor(menu.t * 2) % 2 === 0) {
     ctx.font = '10px monospace';
     ctx.fillStyle = COLORS.player;
-    ctx.fillText('PRESS ANY KEY TO START', W / 2, 256);
+    ctx.fillText('PRESS ANY KEY TO START', W / 2, 258);
   }
   ctx.textAlign = 'left';
 }

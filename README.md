@@ -29,7 +29,7 @@ It's a small pixel art platformer game about a courier stuck on a bullet train t
 * **Beat the clock:** you got **120 seconds**, plus **15 more** for every car ya clear.
 * **Stop the train:** in the Engine Room, flip all **3 circuit breakers** to overload the AI core, then slam the **Master Brake** at the console.
 * **Rank:** you get an arrival ticket with your time, brakes and deaths, ranked S, A or B (only till B cuz nobody can possibly get below that, but you never know :}).
-* **Controls:** WASD or Arrow Keys to move and jump (space can also be used), R to restart, E or J to Pull a lever and interact within the game and, SHIFT key to Dash.
+* **Controls:** WASD or Arrow Keys to move and jump (space can also be used), R to restart, E or J to Pull a lever and interact within the game and, SHIFT key to Dash P or ESC to pause game.
 ---
 
 ## Artworks Used

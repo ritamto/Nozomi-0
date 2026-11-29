@@ -56,8 +56,12 @@ export const RUN_TIME = 120; // seconds on the arrival countdown increased it 60
 export const CAR_BONUS = 15; // bonus seconds added for clearing a car
 // i am bored :[]
 
+
 export const RANKS = [
-  { min: 100, letter: 'S', title: 'SHINKANSEN LEGEND' },
-  { min: 70, letter: 'A', title: 'EXPRESS COURIER' },
-  { min: -Infinity, letter: 'B', title: 'LOCAL SERVICE' },
+  { min: 130, letter: 'S', title: 'NOZOMI PHANTOM' },
+  { min: 105, letter: 'A', title: 'BULLET RUNNER' },
+  { min: 80, letter: 'B', title: 'PLATFORM ROOKIE' },
+  { min: 50, letter: 'C', title: 'LATE COMMUTER' },
+  { min: 30, letter: 'D', title: 'LOST TICKET' },
+  { min: -Infinity, letter: 'F', title: 'TS AINT REAL'}, // just take the F
 ];

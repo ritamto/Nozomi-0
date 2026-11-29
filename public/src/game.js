@@ -74,7 +74,7 @@ function solidsNow() {
 }
 
 function rankRun() {
-  const eff = game.timeLeft - game.deaths * 2 - train.pulls;
+  const eff = game.timeLeft - game.deaths * 4 - train.pulls * 3;
   const r = RANKS.find(x => eff >= x.min);
   return { time: game.timeLeft, pulls: train.pulls, deaths: game.deaths, rank: r.letter, title: r.title };
 }

@@ -46,10 +46,14 @@ async function loadMusic() {
     src.loop = true;
     const gain = ac.createGain();
     gain.gain.value = 0;
-    src.connect(gain);
+    const lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 18000;
+    src.connect(lp);
+    lp.connect(gain);
     gain.connect(master);
     src.start();
-    music = { src, gain };
+    music = {src, gain, lp };
   } catch (e) {
     console.warn('music failed to load', e);
   }
@@ -149,12 +153,14 @@ export function updateAudio(playing) {
   hum.filter.frequency.setTargetAtTime(150 + 400 * f, now, 0.06);
   hum.gain.gain.setTargetAtTime(level, now, 0.1);
 
-  if (music) {
-    music.src.playbackRate.setTargetAtTime(f, now, 0.08);
+    if (music && music.lp) {
+    const braking = playing && ts < 0.6;
+    // steady tempo, only high speed finale = pushes it a bit faster
+    music.src.playbackRate.setTargetAtTime(playing && ts > 1.1 ? 1.1 : 1, now, 0.3);
+    music.lp.frequency.setTargetAtTime(braking ? 700 : 18000, now, 0.08);
     const vol = !playing ? 0.3 : game.state === 'lost' ? 0.15 : 0.4;
     music.gain.gain.setTargetAtTime(vol, now, 0.3);
   }
-
   if (!playing || !game.player || !game.car) return;
   const p = game.player, c = game.car;
   const bOn = (c.breakers ?? []).filter(b => b.on).length;

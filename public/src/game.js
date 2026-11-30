@@ -16,6 +16,7 @@ export const game = {
   t: 0,
   deaths: 0,
   flash: 0,
+  shake: 0,
   camX: 0,
   bonusT: 0,
   carPulls: 0, // pulls banked when the current car started
@@ -38,6 +39,7 @@ export function startRun() {
   game.timeLeft = RUN_TIME;
   game.deaths = 0;
   game.flash = 0;
+  game.shake = 0;
   game.bonusT = 0;
   game.carPulls = 0;
   game.result = null;
@@ -51,7 +53,7 @@ function loadCar(i) {
   const c = game.car;
   c.orbs = [];
   c.turrets ??= [];
-  c.carts ??= [];
+  c.carts ??= []; 
   c.lasers ??= [];
   c.levers ??= [];
   train.target = c.targetSpeed ?? TRAIN.base;
@@ -63,6 +65,7 @@ function loadCar(i) {
 function die() {
   game.deaths++;
   game.flash = 0.3;
+  game.shake = Math.max(game.shake, 8); // shake when die
   train.pulls = game.carPulls; // pulls from a failed attempt don't count
   resetSpeed();
   loadCar(game.carIndex);
@@ -198,6 +201,7 @@ function updateHazards(dt, sdt) {
 export function updateGame(dt) {
   game.t += dt;
   game.flash = Math.max(0, game.flash - dt);
+  game.shake = Math.max(0, game.shake - dt * 24); // fades in bout aa quater or so (seconds)
   game.bonusT = Math.max(0, game.bonusT - dt);
   if (hit('restart')) { startRun(); return; }
   if (game.state === 'won') stopTrain(dt);
@@ -225,12 +229,13 @@ export function updateGame(dt) {
       c.door.open = true;
     }
     for (const b of c.breakers ?? []) {
-      if (!b.on && overlap(p, b)) { b.on = true; game.flash = 0.12; }
+      if (!b.on && overlap(p, b)) { b.on = true; game.flash = 0.12; game.shake = Math.max(game.shake, 3); }
     }
     if (c.core && !c.core.overloaded && c.breakers.every(b => b.on)) {
       c.core.overloaded = true; // the AI is overloaded boom
       c.orbs = [];
       game.flash = 0.4;
+      game.shake = 9;
     }
     if (c.console && c.core?.overloaded && overlap(p, c.console)) {
       game.result = rankRun();

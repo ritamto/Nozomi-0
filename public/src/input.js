@@ -7,6 +7,7 @@ const MAP = {
   interact: ['KeyE', 'KeyJ'],
   restart: ['KeyR'],
   pause: ['KeyP', 'Escape'],
+  save: ['KeyS'],
 };
 
 const held = new Set();

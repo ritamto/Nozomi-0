@@ -1,10 +1,10 @@
 import { W, H, COLORS } from './config.js';
 import { endFrame, hit } from './input.js';
 import { updateGame, startRun, game } from './game.js';
-import { draw } from './render.js';
+import { draw, saveTicket } from './render.js';
 import { loadArt } from './assets.js';
 import { menu, updateMenu, drawMenu } from './menu.js';
-import { updateAudio } from './audio.js';
+import { updateAudio, sfx } from './audio.js';
 
 const ctx = document.getElementById('game').getContext('2d');
 ctx.imageSmoothingEnabled = false;
@@ -39,6 +39,7 @@ function frame(now) {
 
   try {
     if (menu.scene === 'play') {
+      if (game.state === 'won' && hit('save')) { saveTicket(); sfx.blip(); }
       if (game.state === 'play' && hit('pause')) paused = !paused;
       if (paused && hit('restart')) { paused = false; startRun(); }
 

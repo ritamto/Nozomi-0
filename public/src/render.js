@@ -17,6 +17,15 @@ const lines = Array.from({ length: 24 }, () => ({
 
 export function draw(ctx, dt) {
   const ts = timeScale();
+  ctx.fillStyle = COLORS.bg;
+  ctx.fillRect(0, 0, W, H); // fills the edges the shake uncova
+
+  // shake the world :=))
+  const amp = dt > 0 ? game.shake : 0;
+  const sx = Math.round((Math.random() * 2 - 1) * amp);
+  const sy = Math.round((Math.random() * 2 - 1) * amp);
+  ctx.save();
+  ctx.translate(sx, sy);
   drawBackground(ctx, ts, dt);
 
   // World space:=) shifted by the camera
@@ -29,6 +38,7 @@ export function draw(ctx, dt) {
   drawHazards(ctx, game.car);
   drawPlayer(ctx, game.player);
   ctx.restore();
+  ctx.restore(); // ends the shake
 
   // Screen space :=) HUD and effects
   drawHud(ctx, game.car);
@@ -328,7 +338,7 @@ function drawOverlay(ctx) {
   ctx.textAlign = 'left';
 }
 
-function drawTicket(ctx) {
+function drawTicket(ctx, clean = false) {
   const r = game.result;
   const x = 90, y = 46, w = 300, h = 178;
   ctx.fillStyle = '#E6EDF3';                       // ticket paper
@@ -383,9 +393,15 @@ function drawTicket(ctx) {
     ctx.fillStyle = COLORS.trainLight;
     ctx.fillText(`BEST: ${r.prevBest.rank} / ${r.prevBest.time.toFixed(2)}s`, W / 2, y + 149);
   } // prev best display
-  ctx.font = '8px monospace';
-  ctx.fillStyle = COLORS.bg; // colors reset
-  ctx.fillText('press R to ride again', W / 2, y + 160);
+    if (!clean) { // saved png skips hint text
+    ctx.font = '8px monospace';
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillText('press R to ride again   S to save ticket', W / 2, y + 160);
+    if (game.t - savedAt < 1.5) {
+      ctx.fillStyle = COLORS.hazard;
+      ctx.fillText('SAVED!', W / 2, y + 171);
+    }
+  }
 }
 
 function drawEngine(ctx, car, p) {
@@ -445,3 +461,45 @@ function drawEngine(ctx, car, p) {
 }
 
 // for the engine
+
+let savedAt = -10;
+
+// crispy crisp download of the ticket in png
+export function saveTicket() {
+  const r = game.result;
+  if (game.state !== 'won' || !r) return;
+  const pad = 14, S = 4;
+  const small = document.createElement('canvas');
+  small.width = 300 + pad * 2;
+  small.height = 178 + pad * 2 + 14;
+  const g = small.getContext('2d');
+  g.fillStyle = COLORS.bg;
+  g.fillRect(0, 0, small.width, small.height);
+
+  g.save();
+  g.translate(pad - 90, pad - 46); 
+  drawTicket(g, true);
+  g.restore();
+
+  const out = document.createElement('canvas');
+  out.width = small.width * S;
+  out.height = small.height * S;
+  const o = out.getContext('2d');
+  o.imageSmoothingEnabled = false;
+  o.drawImage(small, 0, 0, out.width, out.height);
+
+  // link is drawn  here, not pixelated
+  o.textAlign = 'center';
+  o.font = 'bold 28px "Segoe UI", Arial, sans-serif';
+  o.fillStyle = COLORS.player;
+  o.fillText('nozomi.ritammisra.com', out.width / 2, out.height - 30);
+
+  out.toBlob(blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `nozomi-0-ticket-${r.rank}.png`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  savedAt = game.t;
+}

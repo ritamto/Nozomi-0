@@ -58,10 +58,10 @@ export const CAR_BONUS = 15; // bonus seconds added for clearing a car
 
 
 export const RANKS = [
-  { min: 130, letter: 'S', title: 'NOZOMI PHANTOM' },
-  { min: 105, letter: 'A', title: 'BULLET RUNNER' },
-  { min: 80, letter: 'B', title: 'PLATFORM ROOKIE' },
+  { min: 118, letter: 'S', title: 'NOZOMI PHANTOM' },
+  { min: 100, letter: 'A', title: 'BULLET RUNNER' },
+  { min: 75, letter: 'B', title: 'PLATFORM ROOKIE' },
   { min: 50, letter: 'C', title: 'LATE COMMUTER' },
   { min: 30, letter: 'D', title: 'LOST TICKET' },
-  { min: -Infinity, letter: 'F', title: 'TS AINT REAL'}, // just take the F
+  { min: -Infinity, letter: 'F', title: 'TS AINT REAL' }, // just take the F
 ];

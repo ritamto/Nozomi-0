@@ -42,16 +42,16 @@ You start with 120s and every car you clear gives +15s. The clock never slows do
 
 | Rank | Title | Score |
 |---|---|---|
-| S | Nozomi Phantom | 130+ |
-| A | Bullet Runner | 105+ |
-| B | Platform Rookie | 80+ |
+| S | Nozomi Phantom | 118+ |
+| A | Bullet Runner | 100+ |
+| B | Platform Rookie | 75+ |
 | C | Late Commuter | 50+ |
 | D | Lost Ticket | 30+ |
 | F  | Ts Aint Real            | below 30    |
 
 Example: 126.62s left, 0 deaths, 5 brakes = 111.62, so A-rank (my own first run btw)
 
-Your best run is saved in your browser, go beat it.
+Your best run is saved in your browser, go beat it, I wont know tho.
 
 ## Artworks Used
 I used some of my favorite classic artworks inside the game:

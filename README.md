@@ -53,6 +53,9 @@ Example: 126.62s left, 0 deaths, 5 brakes = 111.62, so A-rank (my own first run 
 
 Your best run is saved in your browser, go beat it, I wont know tho.
 
+![my best run](./best-run.png) 
+my best run, tryna beat it
+
 ## Artworks Used
 I used some of my favorite classic artworks inside the game:
 * *The Great Wave off Kanagawa* (The Great Wave)
